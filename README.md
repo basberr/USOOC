@@ -23,3 +23,8 @@ This will activate and instantiate all the required dependencies for the USOOC e
 N.B.: 
 - make sure that you run codes in USOOC environment.
 - restart the Julia REPL when switching between examples
+
+# Experimental data analysis
+
+- The scripts plot_exp_adaptation.jl and plot_exp_data.jl will generate figures about the experimental results.
+- data are provided in the corresponding .csv files.
