@@ -4,7 +4,7 @@ You can run the codes by downloading and installing Julia.
 
 Visit and follow the instructions at https://julialang.org/
 
-We advise you to use VScode with the Julia extension.
+We recommend using VScode with the Julia extension.
 
 Then you can:
 
@@ -18,8 +18,8 @@ julia> using Pkg; Pkg.activate("."); Pkg.instantiate()
 
 This will activate and instantiate all the required dependencies for the USOOC environment.
 
-3. Run the main function of each subfolder to generate the figure for the different examples
+3. Run the main function of each subfolder to generate the figure(s) for the different examples
 
 N.B.: 
-- be sure that you run codes in USOOC environment.
+- make sure that you run codes in USOOC environment.
 - restart the Julia REPL when switching between examples
