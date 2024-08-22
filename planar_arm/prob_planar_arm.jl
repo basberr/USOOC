@@ -213,8 +213,8 @@ function costs(x, c, u, t, ξ, p; xᵣ=nothing)
     q̈₁, q̈₂ = q̈
 
     # Hand acceleration
-    mxddot = -l₁ * (q̈₁ .* sin(q₁) + q̇₁^2 * cos(q₁)) - l₂ * ((q̈₁ + q̈₂) * sin(q₁ + q₂) + (q̇₁ + q̇₂)^2 * cos(q₁ + q₂))
-    myddot =  l₁ * (q̈₁ .* cos(q₁) - q̇₁^2 * sin(q₁)) + l₂ * ((q̈₁ + q̈₂) * cos(q₁ + q₂) - (q̇₁ + q̇₂)^2 * sin(q₁ + q₂))
+    mxddot = -l₁ * (q̈₁ * sin(q₁) + q̇₁^2 * cos(q₁)) - l₂ * ((q̈₁ + q̈₂) * sin(q₁ + q₂) + (q̇₁ + q̇₂)^2 * cos(q₁ + q₂))
+    myddot =  l₁ * (q̈₁ * cos(q₁) - q̇₁^2 * sin(q₁)) + l₂ * ((q̈₁ + q̈₂) * cos(q₁ + q₂) - (q̇₁ + q̇₂)^2 * sin(q₁ + q₂))
 
     # Lagrange term (running cost)
     ℓ = r * (0.5 * (mxddot^2 + myddot^2) + u' * R * u)

@@ -27,13 +27,13 @@ include("prob_$(problem).jl") # include the dynamics for this problem
 
 listα = [0.0, 0.2] 
 
-
+#=
 # Uncomment for the second figure with the log fitting
 npoints = 31
 domain = [0.0,1.0]
 listnodes = nodes(npoints,:chebyshev_extrema,domain)
 listα = reverse(listnodes.points) # non-uniform grid
-
+=#
 
 listp = [] # container for solutions
 αprev=[0.0]
