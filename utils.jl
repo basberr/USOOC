@@ -75,7 +75,7 @@ end
 
 function minacc1(x0, xf, t, tf)
 
-    x = (xf-x0)*(-2*(t/tf)^3+3*(t/tf)^2)-(xf-x0)
+    x = x0 + (xf-x0)*(-2*(t/tf)^3+3*(t/tf)^2)
     ẋ = (xf-x0)*(-6*(t^2/tf^3)+6*(t/tf^2))
 
     return x, ẋ

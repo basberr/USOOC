@@ -43,7 +43,7 @@ with_theme(theme_latexfonts()) do
     axislegend(ax11, position=:rb, framecolor=:white, padding=0.0, labelsize = 8, patchsize = (20, 5))
 
     # CI
-    ax12 = Axis(fig[1, 2]; ylabel="CI [%max]", xlabel="Trials", title = "EMG co-activation", xticks = 0:10:100, xticklabelsize=8, yticklabelsize=8 )
+    ax12 = Axis(fig[1, 2]; ylabel="CI [%max]", xlabel="Trials", title = "EMG co-contraction", xticks = 0:10:100, xticklabelsize=8, yticklabelsize=8 )
     ylims!(ax12, (5, 20))
 
     lines!(ax12, df.mvt, df.coact_0, linewidth=2, color=:purple, alpha=0.8, label="0%")
@@ -63,7 +63,7 @@ with_theme(theme_latexfonts()) do
     
 
     # nCI
-    ax13 = Axis(fig[1, 3]; ylabel="nCI [%max.s²/rad]", xlabel="Trials", title = "norm. EMG co-activation", xticks = 0:10:100, xticklabelsize=8, yticklabelsize=8 )
+    ax13 = Axis(fig[1, 3]; ylabel="nCI [%max.s²/rad]", xlabel="Trials", title = "norm. EMG co-contraction", xticks = 0:10:100, xticklabelsize=8, yticklabelsize=8 )
     ylims!(ax13, (0.2, 1.0))
 
     lines!(ax13, df.mvt, df.coact_norm_0, linewidth=2, color=:purple, alpha=0.8, label="α=0%")

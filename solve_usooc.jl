@@ -78,7 +78,7 @@ Core function to solve the USOOC problem
     #set_attribute(model, "linear_solver", "ma97")
     set_attribute(model, "max_cpu_time", 120.0)
     #set_attribute(model, "hessian_approximation", "limited-memory") 
-    set_silent(model) # to print or not Ipopt informations
+    #set_silent(model) # to print or not Ipopt informations
 
     # positive definiteness of covariance
     idia = idiag(nx)
@@ -89,7 +89,7 @@ Core function to solve the USOOC problem
         umin[i] ≤ u[i=1:nu, j=1:N] ≤ umax[i] # control
     end)
 
-    dt = Δt # fixed dt
+    dt = Δt # fixed dt in fixed time
 
     # Create x, c, d, t JuMP variables
     @expressions(model, begin

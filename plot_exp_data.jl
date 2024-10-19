@@ -37,13 +37,13 @@ with_theme(theme_latexfonts()) do
     dpi = 300
     px_per_unit = size_cm[1] * dpi / size_pt[1]
 
-    ax11 = Axis(fig[1, 1]; ylabel="CI [%max]", xlabel=L"Probability $\alpha$", title = "EMG co-activation", xticks = 0:0.25:1, xticklabelsize=8, yticklabelsize=8 )
+    ax11 = Axis(fig[1, 1]; ylabel="CI [%max]", xlabel=L"Probability $\alpha$", title = "EMG co-contraction", xticks = 0:0.25:1, xticklabelsize=8, yticklabelsize=8 )
     barplot!(ax11, listα, meanstiffnessA, color=:grey)  
     errorbars!(ax11, listα, meanstiffnessA, stdstiffnessA, color = :grey) 
     scatterlines!(ax11, listα, meanstiffnessA, color=:black, markersize=8, linewidth=2 )
     ylims!(ax11, (5, 15))
 
-    ax12 = Axis(fig[1, 2]; ylabel="nCI [%max.s²/rad]", xlabel=L"Probability $\alpha$", title = "norm. EMG co-activation", xticks = 0:0.25:1, xticklabelsize=8, yticklabelsize=8 )
+    ax12 = Axis(fig[1, 2]; ylabel="nCI [%max.s²/rad]", xlabel=L"Probability $\alpha$", title = "norm. EMG co-contraction", xticks = 0:0.25:1, xticklabelsize=8, yticklabelsize=8 )
     barplot!(ax12, listα, meanstiffnessB, color=:grey)  
     errorbars!(ax12, listα, meanstiffnessB, stdstiffnessB, color = :grey) 
     scatterlines!(ax12, listα, meanstiffnessB, color=:black, markersize=8, linewidth=2 )

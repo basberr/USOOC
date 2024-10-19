@@ -8,10 +8,10 @@ with_theme(theme_latexfonts()) do
     px_per_unit = size_cm[1] * dpi / size_pt[1]
 
     ax11 = Axis(fig[1,1]; ylabel="kₛ(u₁+u₂) [Nm/rad]", xlabel="Time [s]", title="Stiffness", xticklabelsize=8, yticklabelsize=8)
-    ax12 = Axis(fig[1,2]; ylabel="min(u₁,u₂) [a.u.]", xlabel="Time [s]", title="Co-contraction", xticklabelsize=8, yticklabelsize=8)
+    ax12 = Axis(fig[1,2]; ylabel="min(u₁,u₂) [a.u.]", xlabel="Time [s]", title="Coactivation", xticklabelsize=8, yticklabelsize=8)
     ax13 = Axis(fig[1,3]; ylabel="kₙ(u₁-u₂) [Nm]", xlabel="Time [s]", title="Net torque", xticklabelsize=8, yticklabelsize=8)
     ax21 = Axis(fig[2,1]; ylabel="kₛ(u₁+u₂) [Nm/rad]", xlabel="Probability α", title="Stiffness", xticklabelsize=8, yticklabelsize=8)
-    ax22 = Axis(fig[2,2]; ylabel="min(u₁,u₂) [a.u.]", xlabel="Probability α", title="Co-contraction", xticklabelsize=8, yticklabelsize=8)
+    ax22 = Axis(fig[2,2]; ylabel="min(u₁,u₂) [a.u.]", xlabel="Probability α", title="Coactivation", xticklabelsize=8, yticklabelsize=8)
     ax23 = Axis(fig[2,3]; ylabel="kₙ(u₁-u₂) [Nm]", xlabel="Probability α", title="Net torque", xticklabelsize=8, yticklabelsize=8)
 
     Colorbar(fig[:,4], limits=(0, 1), colormap=:rainbow,
@@ -37,7 +37,7 @@ with_theme(theme_latexfonts()) do
         m = xopt
         c = copt[idiag(nx), :]
 
-        # Stiffness, torque and co-contraction
+        # Stiffness, torque and Coactivation
         mstiffness = ks*(u[1, :] + u[2, :])
         mnettorque = kn*(u[1, :] - u[2, :])
         mcocont = min.(u[1, :], u[2, :])

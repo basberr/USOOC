@@ -11,10 +11,10 @@ with_theme(theme_latexfonts()) do
     ax2 = Axis(fig[2, 1]; ylabel="Activations uᵢ [a.u.]", xlabel="Time [s]", title = "Muscle activations", xticklabelsize=8, yticklabelsize=8)
     ax3 = Axis(fig[1, 2]; ylabel="Stiffness [Nm/rad]", xlabel="Time [s]", title = "Stiffness", xticklabelsize=8, yticklabelsize=8)  
     ax4 = Axis(fig[2, 2]; ylabel="Stiffness [Nm/rad]", xlabel="Time [s]", title = "Stiffness", xticklabelsize=8, yticklabelsize=8)
-    ax5 = Axis(fig[1, 3]; ylabel="Co-contraction [a.u.]", xlabel="Time [s]", title = "Co-contraction", xticklabelsize=8, yticklabelsize=8)
-    ax6 = Axis(fig[2, 3]; ylabel="Co-contraction [a.u.]", xlabel="Time [s]", title = "Co-contraction", xticklabelsize=8, yticklabelsize=8)
-    ax7 = Axis(fig[1, 4]; ylabel="Damping [Nms/rad]", xlabel="Time [s]", title = "Damping", xticklabelsize=8, yticklabelsize=8)
-    ax8 = Axis(fig[2, 4]; ylabel="Damping [Nms/rad]", xlabel="Time [s]", title = "Damping", xticklabelsize=8, yticklabelsize=8)
+    ax5 = Axis(fig[1, 3]; ylabel="Coactivation [a.u.]", xlabel="Time [s]", title = "Coactivation", xticklabelsize=8, yticklabelsize=8)
+    ax6 = Axis(fig[2, 3]; ylabel="Coactivation [a.u.]", xlabel="Time [s]", title = "Coactivation", xticklabelsize=8, yticklabelsize=8)
+    #ax7 = Axis(fig[1, 4]; ylabel="Damping [Nms/rad]", xlabel="Time [s]", title = "Damping", xticklabelsize=8, yticklabelsize=8)
+    #ax8 = Axis(fig[2, 4]; ylabel="Damping [Nms/rad]", xlabel="Time [s]", title = "Damping", xticklabelsize=8, yticklabelsize=8)
 
     listcocont = zeros(length(listp))
     liststiffness = zeros(length(listp))
@@ -111,11 +111,11 @@ with_theme(theme_latexfonts()) do
         if α == 0
             ax2_ = ax3
             ax3_ = ax5
-            ax4_ = ax7
+            #ax4_ = ax7
         else
             ax2_ = ax4
             ax3_ = ax6
-            ax4_ = ax8
+            #ax4_ = ax8
         end
 
         ls1 = lines!(ax2_, t, stiffness[1,1,:], linestyle = Linestyle([0.5, 1.0, 1.5, 2.5]), linewidth=lw, color=:black)
@@ -126,9 +126,9 @@ with_theme(theme_latexfonts()) do
         lines!(ax3_, t, cocont2, linewidth=lw, linestyle = Linestyle([0.5, 1.0, 1.5, 2.5]), color=:grey)
         lines!(ax3_, t, cocont3, linewidth=lw, linestyle = Linestyle([0.5, 1.0, 1.5, 2.5]), color=:lightgrey)
         
-        lines!(ax4_, t, damping[1,1,:], linestyle = Linestyle([0.5, 1.0, 1.5, 2.5]), linewidth=lw, color=:black)
-        lines!(ax4_, t, damping[2,2,:], linestyle = Linestyle([0.5, 1.0, 1.5, 2.5]), linewidth=lw, color=:grey)
-        lines!(ax4_, t, damping[1,2,:], linestyle = Linestyle([0.5, 1.0, 1.5, 2.5]), linewidth=lw, color=:lightgrey)
+        #lines!(ax4_, t, damping[1,1,:], linestyle = Linestyle([0.5, 1.0, 1.5, 2.5]), linewidth=lw, color=:black)
+        #lines!(ax4_, t, damping[2,2,:], linestyle = Linestyle([0.5, 1.0, 1.5, 2.5]), linewidth=lw, color=:grey)
+        #lines!(ax4_, t, damping[1,2,:], linestyle = Linestyle([0.5, 1.0, 1.5, 2.5]), linewidth=lw, color=:lightgrey)
 
         text!(ax2_, 0.025, 0.9; text = "α = $α", align = (:left, :center), space = :relative)
         text!(ax3_, 0.025, 0.9; text = "α = $α", align = (:left, :center), space = :relative)
@@ -145,8 +145,8 @@ with_theme(theme_latexfonts()) do
         xlims!(ax4, (0, p.T))
         xlims!(ax5, (0, p.T))
         xlims!(ax6, (0, p.T))
-        xlims!(ax7, (0, p.T))
-        xlims!(ax8, (0, p.T))
+        #xlims!(ax7, (0, p.T))
+        #xlims!(ax8, (0, p.T))
 
         # y lims
         ylims!(ax1, (0, 1))
@@ -155,12 +155,13 @@ with_theme(theme_latexfonts()) do
         ylims!(ax4, (0, 12))
         ylims!(ax5, (0, 1))
         ylims!(ax6, (0, 1))
-        ylims!(ax7, (0, 1))
-        ylims!(ax8, (0, 1))
+        #ylims!(ax7, (0, 1))
+        #ylims!(ax8, (0, 1))
 
     end
 
-    labels = ["A" "B" "C"  "G"; "D" "E" "F" "H"]
+    labels = ["A" "B" "C" ; "D" "E" "F"]
+    #labels = ["A" "B" "C"  "G"; "D" "E" "F" "H"]
     for ij in CartesianIndices(labels)
         i = ij[1]
         j = ij[2]
@@ -192,7 +193,7 @@ with_theme(theme_latexfonts()) do
         px_per_unit = size_cm[1] * dpi / size_pt[1]
 
         ax1 = Axis(fig[1,1]; ylabel="Stiffness [Nm/rad]", xlabel="Probability α", title="Stiffness", xticklabelsize=8, yticklabelsize=8)
-        ax2 = Axis(fig[1,2]; ylabel="Co-contraction [a.u.]", xlabel="Probability α", title="Co-contraction", xticklabelsize=8, yticklabelsize=8)
+        ax2 = Axis(fig[1,2]; ylabel="Coactivation [a.u.]", xlabel="Probability α", title="Coactivation", xticklabelsize=8, yticklabelsize=8)
         ax3 = Axis(fig[1,3]; ylabel="Stiffness [Nm/rad]", xlabel="Uncertainty α(1-α)", title="Stiffness", xticklabelsize=8, yticklabelsize=8)
 
         scatterlines!(ax1, listα, liststiffness, markersize=6, linewidth=2, color=:black)

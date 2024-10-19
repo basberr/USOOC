@@ -100,7 +100,7 @@ with_theme(theme_latexfonts()) do
                 halign = :left)
         end
     
-        # Stiffness and co-contraction computed on activations aᵢ
+        # Stiffness and Coactivation computed on activations aᵢ
         stiffness[i] = mean(ks * (m[3, :] + m[4, :]))
         cocont[i] = mean(min.(m[3, :], m[4, :]))
        
@@ -122,7 +122,7 @@ with_theme(theme_latexfonts()) do
     scatterlines!(ax11, listα, stiffness, color=:black, markersize=8, linewidth=2 )
     ylims!(ax11, (0.2, 1.0))
 
-    ax12 = Axis(fig[1, 2]; ylabel=L"$\min(u_1,u_2)$ [%]", xlabel=L"Probability $\alpha$", title = "Co-contraction", xticks = 0:0.25:1, xticklabelsize=8, yticklabelsize=8 )
+    ax12 = Axis(fig[1, 2]; ylabel=L"$\min(u_1,u_2)$ [%]", xlabel=L"Probability $\alpha$", title = "Coactivation", xticks = 0:0.25:1, xticklabelsize=8, yticklabelsize=8 )
     barplot!(ax12, listα, cocont*100, color=:grey)
     scatterlines!(ax12, listα, cocont*100, color=:black, markersize=8, linewidth=2 )
     ylims!(ax12, (0.0, 2.5))
