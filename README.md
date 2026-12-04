@@ -1,3 +1,7 @@
+# Uncertain Stochastic Open-loop Optimal Control codes
+
+> **Companion paper.** B Berret, D Verdel, E Burdet, F Jean, Co-contraction embodies uncertainty: An optimal feedforward strategy for robust motor control, PLOS Computational Biology, 2024, [doi:10.1371/journal.pcbi.1012598](https://doi.org/10.1371/journal.pcbi.1012598)
+
 # Installation
 
 You can run the codes by downloading and installing Julia.
